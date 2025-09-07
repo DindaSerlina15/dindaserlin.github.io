@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glamor Beauty - Skincare & Kosmetik Aesthetic Modern</title>
+    <!-- Import Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for modern aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Modern aesthetic styles */
+        .product-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 50%, #dbeafe 100%);
+            background-size: 300% 300%;
+            animation: gradientMove 15s ease infinite;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .btn-modern {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5);
+        }
+        .cart-badge {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .search-bar {
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            z-index: 10000;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Enhanced modern mobile responsiveness */
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-section { text-align: center; }
+            .modal-content { width: 90%; }
+        }
+        @media (max-width: 640px) {
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 leading-relaxed">
+    <!-- Hero Section -->
+    <section class="gradient-bg py-20 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-transparent via-white/20 to-white/60"></div>
+        <div class="container mx-auto text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-purple-500 to-indigo-600 drop-shadow-lg">
+                Glamor Beauty
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-700 font-light">Kecantikan Modern, Aesthetic Abadi.</p>
+        </div>
+    </section>
+
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 py-4 px-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent">Glamor Beauty</h1>
+            <!-- Search Bar -->
+            <div class="search-bar flex items-center px-4 py-2 w-full max-w-sm">
+                <input type="text" id="search-input" placeholder="Cari produk aesthetic..." class="flex-1 outline-none bg-transparent text-gray-700" />
+                <button type="submit" class="ml-2 text-gray-500 hover:text-purple-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+            </div>
+            <button onclick="toggleCart()" class="relative bg-gradient-to-r from-purple-600 to-rose-600 text-white px-6 py-3 rounded-full hover:from-purple-700 hover:to-rose-700 transition shadow-lg">
+                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2h16a2 2 0 011.6.85l1 2a2 2 0 01-.06 1.6v0a2 2 0 01-1.54 1.05H6a2 2 0 01-2-2V6a2 2 0 012-2h1m0 0h16m-8 6v6m-4-6v6m4-6v6"></path>
+                </svg>
+                Keranjang
+                <span id="cart-count" class="cart-badge hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="products" class="container mx-auto px-4 py-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 bg-clip-text text-transparent fade-in">
+            Koleksi Skincare & Kosmetik Modern
+        </h2>
+        <div class="product-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in">
+            <!-- Product 1 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt1.jfif" alt="Luxurious foundation cream in a matte black tube with silky smooth consistency applied to flawless skin with natural glow and soft studio lighting highlighting the modern aesthetic" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">Maybelline FIT ME Liquid Foundation</h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Foundation premium dengan finish matte modern untuk kulit yang flawless dan tahan seharian.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 125.500</p>
+                <button onclick="addToCart('Foundation Radiance', 125.500, 'Luxurious foundation cream in a matte black tube with silky smooth consistency applied to flawless skin with natural glow and soft studio lighting highlighting the modern aesthetic')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang ✨
+                </button>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt6.jfif" alt="Minimalist red lipstick in thin sleek casing with velvety matte finish swatched on lips in contemporary boutique setting with geometric patterns and architectural elements" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">Wardah Colorfit Velvet Matte Lip Mousse</h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Lipstick matte dengan formula modern untuk warna yang intense dan bibir yang halus.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 65.640</p>
+                <button onclick="addToCart('Lipstick Velvet',65.640, 'Minimalist red lipstick in thin sleek casing with velvety matte finish swatched on lips in contemporary boutique setting with geometric patterns and architectural elements')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang 💋
+                </button>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt5.jfif" alt="Hydrogel moisturizer in minimalist glass jar with modern typography applied to hydrated skin with fresh dew-like glow in contemporary spa environment with clean lines" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">Skintific 5x Ceramide Barrier Moisture Gel</h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Moisturizer berteknologi hydrogel untuk hidrasi maksimal dan tekstur kulit modern.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 130.000</p>
+                <button onclick="addToCart('Moisturizer Hyaluronic', 350000, 'Hydrogel moisturizer in minimalist glass jar with modern typography applied to hydrated skin with fresh dew-like glow in contemporary spa environment with clean lines')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang 🌟
+                </button>
+            </div>
+            <!-- Product 4 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt2.jfif" alt="Glass vial serum with minimalist pipette design promoting youthful skin in modern clinical setting with geometric shadows and sleek laboratory aesthetics" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">Skintific 12% Acid Peeling Solution Glowing Serum 30ml</h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Serum malam berbasis peasset/ptida untuk renovasi kulit dan tampilan yang lebih muda.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 105.800</p>
+                <button onclick="addToCart('Serum Anti-Aging Night', 500000, 'Glass vial serum with minimalist pipette design promoting youthful skin in modern clinical setting with geometric shadows and sleek laboratory aesthetics')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang 🌙
+                </button>
+            </div>
+            <!-- Product 5 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt4.jfif" alt="Minimalist mascara wand with aerodynamic design creating dramatic lashes in modern vanity setup with clean lines and geometric compositions" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">Maybelline Lash Sensational Sky High Waterproof Maskara</h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Mascara waterproof dengan bentuk brush modern untuk bulu mata yang terangkat dan natural.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 93.500</p>
+                <button onclick="addToCart('Mascara Lash Lift', 200000, 'Minimalist mascara wand with aerodynamic design creating dramatic lashes in modern vanity setup with clean lines and geometric compositions')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang 👀
+                </button>
+            </div>
+            <!-- Product 6 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt3.jfif" alt="Capsule vials with luminous formulation radiating brightness in contemporary dermatology lab with futuristic lighting and precise measurement equipment" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">Garnier Serum Vitamin C Bright Complete 30x Booster Serum 50ml  </h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Serum vitamin C stabil untuk brightening kulit dan memperbaiki tekstur modern.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 126.750 </p>
+                <button onclick="addToCart('Serum Vitamin C Glow', 400000, 'Capsule vials with luminous formulation radiating brightness in contemporary dermatology lab with futuristic lighting and precise measurement equipment')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang ☀️
+                </button>
+            </div>
+            <!-- Product 7 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt7.jfif" alt="Luxurious foundation cream in a matte black tube with silky smooth consistency applied to flawless skin with natural glow and soft studio lighting highlighting the modern aesthetic" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">MAKE OVER Silky Smooth Translucent Powder </h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Foundation premium dengan finish matte modern untuk kulit yang flawless dan tahan seharian.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 151.050</p>
+                <button onclick="addToCart('Foundation Radiance', 125.500, 'Luxurious foundation cream in a matte black tube with silky smooth consistency applied to flawless skin with natural glow and soft studio lighting highlighting the modern aesthetic')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang ✨
+                </button>
+            </div>
+            <!-- Product 8 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt8.jfif" alt="Minimalist red lipstick in thin sleek casing with velvety matte finish swatched on lips in contemporary boutique setting with geometric patterns and architectural elements" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">ANUA Rice 70 Glow Milky Toner 40ml</h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Lipstick matte dengan formula modern untuk warna yang intense dan bibir yang halus.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 99.000</p>
+                <button onclick="addToCart('Lipstick Velvet',65.640, 'Minimalist red lipstick in thin sleek casing with velvety matte finish swatched on lips in contemporary boutique setting with geometric patterns and architectural elements')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang 💋
+                </button>
+            </div>
+            <!-- Product 9 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt9.jfif" alt="Hydrogel moisturizer in minimalist glass jar with modern typography applied to hydrated skin with fresh dew-like glow in contemporary spa environment with clean lines" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">MAC Powder Blush On Vitamin E </h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">M.A.C Powder Blush dirancang oleh dan untuk para profesional , di perkaya vitamin E dan di formulasikan untuk memberikan warna yang fantastis</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 490.000</p>
+                <button onclick="addToCart('Moisturizer Hyaluronic', 350000, 'Hydrogel moisturizer in minimalist glass jar with modern typography applied to hydrated skin with fresh dew-like glow in contemporary spa environment with clean lines')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang 🌟
+                </button>
+            </div>
+            <!-- Product 10 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt10.jfif" alt="Glass vial serum with minimalist pipette design promoting youthful skin in modern clinical setting with geometric shadows and sleek laboratory aesthetics" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">d'Alba Waterfull Essence Sun Cream 50ml</h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Suncreen yang mampu memberikan perlindungan dari pengaruh buruk sinar UVA dan UVB dengan SPF 50+ PA++++</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 280.800</p>
+                <button onclick="addToCart('Serum Anti-Aging Night', 500000, 'Glass vial serum with minimalist pipette design promoting youthful skin in modern clinical setting with geometric shadows and sleek laboratory aesthetics')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang 🌙
+                </button>
+            </div>
+            <!-- Product 11 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt11.jfif" alt="Minimalist mascara wand with aerodynamic design creating dramatic lashes in modern vanity setup with clean lines and geometric compositions" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">Modern Renaissance Eye Shadow Palette </h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Setiap warna berpigmen tinggi tahan pudar dan kusut, menghadirkan keanggunan modern yang tahan lama pada tampilan mata anda</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 1.100.000</p>
+                <button onclick="addToCart('Mascara Lash Lift', 200000, 'Minimalist mascara wand with aerodynamic design creating dramatic lashes in modern vanity setup with clean lines and geometric compositions')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang 👀
+                </button>
+            </div>
+            <!-- Product 12 -->
+            <div class="product-card p-8 rounded-2xl text-center group">
+                <img src="asset/pt12.jfif" alt="Capsule vials with luminous formulation radiating brightness in contemporary dermatology lab with futuristic lighting and precise measurement equipment" class="w-full h-64 object-cover rounded-xl mb-6 shadow-lg group-hover:shadow-2xl transition group-hover:scale-105" />
+                <h3 class="text-2xl font-semibold mb-3 text-gray-800">JAFRA Fresh Gentle And Hydrating Cleansing Gel  </h3>
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">Gel pembersih wajah yang efektif menghilangkan kotoran dan mempersiapkan kulit untuk langkah selanjutnya dalam rutinitas perawatan kulit.</p>
+                <p class="text-3xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">Rp 164.000 </p>
+                <button onclick="addToCart('Serum Vitamin C Glow', 400000, 'Capsule vials with luminous formulation radiating brightness in contemporary dermatology lab with futuristic lighting and precise measurement equipment')" class="btn-modern w-full group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-rose-600">
+                    Tambah ke Keranjang ☀️
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed top-0 left-0 w-full h-full bg-black/40 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <div class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl w-full max-w-lg modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6 border-b border-gray-200 pb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Keranjang Aesthetic</h3>
+                    <button onclick="toggleCart()" class="text-gray-600 hover:text-red-500 transition text-3xl leading-none">&times;</button>
+                </div>
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Cart items will be added here -->
+                </div>
+                <div class="border-t border-gray-200 pt-6">
+                    <p class="text-2xl font-semibold text-gray-800">Total: <span class="bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent" id="cart-total">Rp 0</span></p>
+                    <button onclick="checkout()" class="btn-modern w-full mt-4">Proses Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div id="checkout-form" class="fixed top-0 left-0 w-full h-full bg-black/40 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <div class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl w-full max-w-md modal-content">
+            <div class="p-8">
+                <h3 class="text-2xl font-bold mb-8 text-center bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent">Form Checkout</h3>
+                <form onsubmit="submitCheckout(event)">
+                    <input type="text" placeholder="Nama Lengkap" class="w-full p-4 mb-6 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-50" required>
+                    <input type="email" placeholder="Email Aesthetic" class="w-full p-4 mb-6 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-50" required>
+                    <textarea placeholder="Alamat Pengiriman" rows="3" class="w-full p-4 mb-6 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-50 resize-none" required></textarea>
+                    <button type="submit" class="btn-modern w-full">Selesaikan Pesanan ✨</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast rounded-lg font-medium"></div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 text-white py-12 mt-20">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4 text-lg font-light">© 2023 Glamor Beauty - Kecantikan Aesthetic Abadi.</p>
+            <p class="text-sm opacity-80">Temukan formula modern untuk kulit indah Anda.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        const cartCountEl = document.getElementById('cart-count');
+        const cartTotalEl = document.getElementById('cart-total');
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartModal = document.getElementById('cart-modal');
+        const checkoutForm = document.getElementById('checkout-form');
+        const toast = document.getElementById('toast');
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        function addToCart(name, price, imgAlt) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1, imgAlt });
+            }
+            updateCartUI();
+            const emoji = name.includes('Lipstick') ? '💋' : name.includes('Foundation') ? '✨' : name.includes('Mascara') ? '👀' : name.includes('Moisturizer') ? '🌟' : name.includes('Night') ? '🌙' : name.includes('Glow') ? '☀️' : '⭐';
+            showToast(`Yeay! ${name} ditambahkan ke keranjang ${emoji}`);
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountEl.textContent = totalItems;
+            cartCountEl.style.display = totalItems > 0 ? 'flex' : 'none';
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            cartTotalEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            cartItemsEl.innerHTML = '';
+            cart.forEach(item => {
+                cartItemsEl.innerHTML += `
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-xl">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/323f84d3-8b70-434e-8290-c0cdf2678bad.png" alt="${item.imgAlt}" class="w-12 h-12 rounded-lg object-cover">
+                            <div>
+                                <span class="font-semibold text-gray-800">${item.name}</span>
+                                <p class="text-sm text-gray-600">Qty: ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-bold text-gray-800">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</span>
+                            <button onclick="confirmRemove('${item.name}')" class="text-red-500 ml-2 hover:text-red-700 transition">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function confirmRemove(name) {
+            if (confirm(`Yakin ingin menghapus ${name} dari keranjang?`)) {
+                cart = cart.filter(item => item.name !== name);
+                updateCartUI();
+            }
+        }
+
+        function toggleCart() {
+            const isHidden = cartModal.style.opacity === '0' || !cartModal.style.opacity;
+            cartModal.style.opacity = isHidden ? '1' : '0';
+            cartModal.style.pointerEvents = isHidden ? 'all' : 'none';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang masih kosong. Tambahkan produk dulu ya!');
+                return;
+            }
+            cartModal.style.opacity = '0';
+            cartModal.style.pointerEvents = 'none';
+            checkoutForm.style.opacity = '1';
+            checkoutForm.style.pointerEvents = 'all';
+        }
+
+        function submitCheckout(event) {
+            event.preventDefault();
+            alert('Yeay! Pesanan berhasil diproses. Terima kasih berbelanja di Glamor Beauty ✨');
+            cart = [];
+            updateCartUI();
+            checkoutForm.style.opacity = '0';
+            checkoutForm.style.pointerEvents = 'none';
+        }
+
+        // Search functionality with smooth feedback
+        document.getElementById('search-input').addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            let hasVisible = false;
+            cards.forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                if (name.includes(query)) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                    card.style.pointerEvents = 'all';
+                    hasVisible = true;
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0.5';
+                    card.style.pointerEvents = 'none';
+                }
+            });
+            if (!hasVisible && query) {
+                showToast('Oops, tidak ada produk yang cocok dengan pencarianmu 🙁');
+            }
+        });
+    </script>
+</body>
+</html>
+</content>
+</create_file>
